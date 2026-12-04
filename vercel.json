@@ -1,5 +1,8 @@
 {
   "version": 2,
+  "rewrites": [
+    { "source": "/bahd", "destination": "/bahd.html" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
