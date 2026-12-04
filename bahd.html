@@ -16,10 +16,11 @@
                         radial-gradient(800px 500px at 110% 10%, rgba(34,211,238,.22), transparent 55%),
                         radial-gradient(700px 600px at 50% 120%, rgba(52,211,153,.14), transparent 60%);}
   .wrap{width:100%;max-width:440px;text-align:center}
-  .logos{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px}
-  .logos img{height:46px;width:auto}
-  .x{color:#9aa6a0;font-weight:800;font-size:1.1rem}
-  .kompany{font-weight:900;letter-spacing:.5px;line-height:.9;font-size:1.35rem;
+  .logos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin-bottom:22px}
+  .logos .brand-row{display:flex;align-items:center;gap:16px}
+  .logos img{height:92px;width:auto}
+  .x{color:#9aa6a0;font-weight:800;font-size:1.3rem;margin:0 2px}
+  .kompany{font-weight:900;letter-spacing:.5px;line-height:.9;font-size:1.45rem;
            background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
   .kompany small{display:block;font-size:.55rem;letter-spacing:4px;color:#9aa6a0;-webkit-text-fill-color:#9aa6a0}
   .kicker{display:inline-block;font-size:.72rem;letter-spacing:2px;font-weight:800;color:var(--cyan);
@@ -58,8 +59,10 @@
 <div class="wrap">
   <div class="logos">
     <img src="/assets/logo.png" alt="BossFx">
-    <span class="x">×</span>
-    <span class="kompany">BAHD KOMPANY<small>RAVE SZN</small></span>
+    <div class="brand-row">
+      <span class="x">×</span>
+      <span class="kompany">BAHD KOMPANY<small>RAVE SZN</small></span>
+    </div>
   </div>
 
   <div id="offerView">
