@@ -891,6 +891,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <input type="text" id="payName" placeholder="Full name" required>
                 <input type="email" id="payEmail" placeholder="Email address" required>
                 <input type="tel" id="payPhone" placeholder="Phone number (optional)">
+                <div class="pay-promo">
+                    <input type="text" id="payPromo" placeholder="Promo code (optional)" autocomplete="off">
+                    <button type="button" id="payPromoApply" class="pay-promo-btn">Apply</button>
+                </div>
+                <div class="pay-promo-msg" id="payPromoMsg"></div>
                 <label class="order-bump" id="orderBump">
                     <input type="checkbox" id="orderBumpCheck">
                     <div class="order-bump-content">

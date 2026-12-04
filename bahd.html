@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAHD KOMPANY × BossFx — 30% Off All Courses</title>
+<meta name="description" content="At BAHD KOMPANY · RAVE SZN? Unlock 30% off all BossFx forex courses. Register to claim your code.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.png">
+<style>
+  :root{ --purple:#8b5cf6; --cyan:#22d3ee; --green:#34d399; --ink:#0a0f0c; --card:#111a16; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--ink);color:#eef2ee;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+       background-image:radial-gradient(900px 500px at 15% -10%, rgba(139,92,246,.28), transparent 60%),
+                        radial-gradient(800px 500px at 110% 10%, rgba(34,211,238,.22), transparent 55%),
+                        radial-gradient(700px 600px at 50% 120%, rgba(52,211,153,.14), transparent 60%);}
+  .wrap{width:100%;max-width:440px;text-align:center}
+  .logos{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px}
+  .logos img{height:46px;width:auto}
+  .x{color:#9aa6a0;font-weight:800;font-size:1.1rem}
+  .kompany{font-weight:900;letter-spacing:.5px;line-height:.9;font-size:1.35rem;
+           background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kompany small{display:block;font-size:.55rem;letter-spacing:4px;color:#9aa6a0;-webkit-text-fill-color:#9aa6a0}
+  .kicker{display:inline-block;font-size:.72rem;letter-spacing:2px;font-weight:800;color:var(--cyan);
+          border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.08);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:2.2rem;line-height:1.05;font-weight:900;margin-bottom:10px}
+  h1 .hl{background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:#b9c2bc;font-size:1rem;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;text-align:left}
+  .card h2{font-size:1.05rem;margin-bottom:4px}
+  .card p.note{color:#9aa6a0;font-size:.85rem;margin-bottom:16px}
+  .field{margin-bottom:12px}
+  .field input{width:100%;padding:14px;border-radius:11px;border:1px solid rgba(255,255,255,.12);
+               background:#0c1410;color:#eef2ee;font-size:1rem}
+  .field input:focus{outline:none;border-color:var(--green)}
+  .btn{width:100%;padding:15px;border:none;border-radius:11px;font-weight:800;font-size:1.02rem;cursor:pointer;
+       background:linear-gradient(90deg,var(--green),#10b981);color:#06231a;transition:.15s}
+  .btn:hover{filter:brightness(1.07)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .err{color:#f87171;font-size:.85rem;min-height:1.1em;margin-top:6px}
+  .fine{color:#7e8a84;font-size:.76rem;margin-top:14px;text-align:center}
+  /* revealed state */
+  .reveal{display:none}
+  .code-box{text-align:center;border:2px dashed var(--green);border-radius:14px;padding:18px;margin:6px 0 18px;background:rgba(52,211,153,.06)}
+  .code-box .lbl{font-size:.72rem;letter-spacing:2px;color:#9aa6a0;font-weight:700}
+  .code-box .code{font-size:2.4rem;font-weight:900;letter-spacing:3px;color:var(--green);margin:4px 0}
+  .code-box .off{font-size:.9rem;color:#b9c2bc}
+  .copy{background:transparent;border:1px solid var(--green);color:var(--green);border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer;font-size:.85rem}
+  .ctas{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .ctas a{display:block;text-align:center;padding:14px;border-radius:11px;font-weight:800;text-decoration:none}
+  .ctas .primary{background:linear-gradient(90deg,var(--purple),var(--cyan));color:#06121a}
+  .ctas .ghost{border:1px solid rgba(255,255,255,.18);color:#eef2ee}
+  .success-msg{color:var(--green);font-weight:800;text-align:center;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logos">
+    <img src="/assets/logo.png" alt="BossFx">
+    <span class="x">×</span>
+    <span class="kompany">BAHD KOMPANY<small>RAVE SZN</small></span>
+  </div>
+
+  <div id="offerView">
+    <span class="kicker">PARTY EXCLUSIVE</span>
+    <h1>Here with <span class="hl">BAHD KOMPANY?</span><br>Get <span class="hl">30% OFF</span> every course.</h1>
+    <p class="sub">Register below to unlock your party code — then learn to trade forex the right way with BossFx.</p>
+    <div class="card">
+      <h2>Claim your 30% off</h2>
+      <p class="note">Takes 10 seconds. One code per person.</p>
+      <form id="bahdForm" novalidate>
+        <div class="field"><input type="text" id="bName" placeholder="Full name" autocomplete="name" required></div>
+        <div class="field"><input type="email" id="bEmail" placeholder="Email address" autocomplete="email" required></div>
+        <div class="field"><input type="tel" id="bPhone" placeholder="Phone (WhatsApp) — +234…" autocomplete="tel" required></div>
+        <button type="submit" class="btn" id="bSubmit">Unlock my 30% off →</button>
+        <div class="err" id="bErr"></div>
+      </form>
+      <p class="fine">By registering you join the BossFx list. No spam — just the good stuff.</p>
+    </div>
+  </div>
+
+  <div id="codeView" class="reveal">
+    <p class="success-msg">✓ You're in! Here's your party code 🎉</p>
+    <div class="card">
+      <div class="code-box">
+        <div class="lbl">YOUR CODE</div>
+        <div class="code" id="codeText">BAHD30</div>
+        <div class="off">30% off all courses</div>
+        <div style="text-align:center;margin-top:10px"><button class="copy" id="copyBtn">Copy code</button></div>
+      </div>
+      <div class="ctas">
+        <a class="primary" href="/courses.html">Browse courses & apply code →</a>
+        <a class="ghost" href="/learn/?signup=1">Start free: Forex 101 →</a>
+      </div>
+      <p class="fine">Enter <strong>BAHD30</strong> at checkout. Valid through 31 Dec 2026.</p>
+    </div>
+  </div>
+</div>
+
+<script src="/tracking.js"></script>
+<script src="/bfx-convert.js"></script>
+<script>
+(function(){
+  var form=document.getElementById('bahdForm'), err=document.getElementById('bErr'),
+      submit=document.getElementById('bSubmit');
+  function show(id){ document.getElementById('offerView').style.display='none';
+                     var v=document.getElementById(id); v.style.display='block'; window.scrollTo(0,0); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.textContent='';
+    var name=document.getElementById('bName').value.trim();
+    var email=document.getElementById('bEmail').value.trim().toLowerCase();
+    var phone=document.getElementById('bPhone').value.trim();
+    if(!name){ err.textContent='Please enter your name.'; return; }
+    if(!email || email.indexOf('@')<1){ err.textContent='Please enter a valid email.'; return; }
+    if(!phone){ err.textContent='Please enter your phone number.'; return; }
+    submit.disabled=true; submit.textContent='Unlocking…';
+    var payload={ name:name, email:email, phone:phone, source:'bahd-party',
+                  program:'bahd-party-rave-szn', page:'/bahd.html' };
+    try{ if(window.BFX && BFX.attribution && BFX.attribution.getFormData){
+           var a=BFX.attribution.getFormData(); Object.keys(a).forEach(function(k){ if(a[k]) payload[k]=a[k]; }); } }catch(e2){}
+    fetch('/api/lead-capture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(){ reveal(); }).catch(function(){ reveal(); });
+    // Safety: reveal even if the request hangs
+    setTimeout(reveal, 2500);
+  });
+  var revealed=false;
+  function reveal(){ if(revealed) return; revealed=true; show('codeView');
+    try{ if(window.trackEvent) trackEvent('bahd_party_lead',{source:'bahd-party'}); }catch(e){} }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var t=document.getElementById('codeText').textContent.trim();
+    navigator.clipboard && navigator.clipboard.writeText(t);
+    this.textContent='Copied ✓'; var b=this; setTimeout(function(){ b.textContent='Copy code'; },1600);
+  });
+})();
+</script>
+</body>
+</html>

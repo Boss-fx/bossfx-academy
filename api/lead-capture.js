@@ -99,6 +99,13 @@ module.exports = async function handler(req, res) {
             attributes.LASTNAME = nameParts.slice(1).join(' ') || '';
         }
 
+        // Add phone if provided (Brevo built-in SMS field; expects +<country> format).
+        // If the value is malformed Brevo drops it and the contact is still created.
+        if (body.phone) {
+            const ph = String(body.phone).replace(/\s+/g, '');
+            if (ph) attributes.SMS = ph;
+        }
+
         // Merge explicit attributes from the client (LMS sync: IS_STUDENT,
         // ENROLLED_FOREX101, LAST_LESSON, LAST_ACTIVE, FOREX101_PROGRESS,
         // CHECKOUT_STARTED, …). String values keep Brevo happy.

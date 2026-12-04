@@ -4723,3 +4723,14 @@ ul {
     .mkt-meta-bar { flex-wrap: wrap; gap: 10px; font-size: 0.75rem; }
     .mkt-change-abs { display: none; }
 }
+
+/* --- Pay modal promo code (party / discounts) --- */
+.pay-promo { display: flex; gap: 8px; margin: 10px 0 4px; }
+.pay-promo input { flex: 1; text-transform: uppercase; }
+.pay-promo-btn { padding: 0 18px; border: 1px solid #34d399; background: transparent; color: #34d399; border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.pay-promo-btn:hover { background: #34d399; color: #06231a; }
+.pay-promo-msg { font-size: 0.85rem; min-height: 1.1em; margin: 0 0 6px; }
+.pay-promo-msg.ok { color: #34d399; font-weight: 700; }
+.pay-promo-msg.err { color: #f87171; }
+.pay-old { text-decoration: line-through; opacity: 0.55; font-weight: 500; margin-right: 6px; }
+.pay-off { color: #34d399; font-weight: 800; font-size: 0.9em; }

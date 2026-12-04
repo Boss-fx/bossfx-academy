@@ -470,6 +470,22 @@ if (notifySubmit) {
 const FLUTTERWAVE_PUBLIC_KEY = (window.BFX && BFX.config && BFX.config.flutterwave && BFX.config.flutterwave.publicKey) || 'FLWPUBK-bce48ede719bb5397228ffedb549c38b-X';
 const ORDER_BUMP_AMOUNT = 1500000; // ₦15,000 in kobo
 
+// --- Promo / party coupons (course products only) ---
+// Discount is applied to the course base (not the EA add-on) and passed to
+// the server via Flutterwave meta.promo for tracking. Expiry auto-kills the code.
+const COUPONS = {
+    BAHD30: { percent: 30, expires: '2026-12-31T23:59:59+01:00', label: 'BAHD KOMPANY · RAVE SZN' }
+};
+const COUPON_COURSES = ['forex-101', 'advanced-price-action', 'smart-money-concepts', 'trading-psychology'];
+function getValidCoupon(code, productId) {
+    if (!code) return null;
+    const c = COUPONS[String(code).trim().toUpperCase()];
+    if (!c) return { error: 'Invalid code' };
+    if (c.expires && new Date() > new Date(c.expires)) return { error: 'This code has expired' };
+    if (COUPON_COURSES.indexOf(productId) === -1) return { error: 'Valid on courses only' };
+    return c;
+}
+
 // Multi-currency pricing (fallback rates, updated by API on load)
 const BFX_CURRENCY = (function() {
     const FALLBACK_RATES = { NGN: 1, USD: 0.00062, GBP: 0.00049, EUR: 0.00057 };
@@ -555,6 +571,9 @@ const payModalProduct = document.getElementById('payModalProduct');
 const payModalAmount = document.getElementById('payModalAmount');
 const orderBumpCheck = document.getElementById('orderBumpCheck');
 const payModalTotal = document.getElementById('payModalTotal');
+const payPromo = document.getElementById('payPromo');
+const payPromoApply = document.getElementById('payPromoApply');
+const payPromoMsg = document.getElementById('payPromoMsg');
 
 let currentPayment = {};
 
@@ -562,20 +581,66 @@ function formatNaira(kobo) {
     return '₦' + (kobo / 100).toLocaleString('en-NG');
 }
 
+function getDiscountedBase() {
+    const d = currentPayment.discountPercent || 0;
+    const base = currentPayment.amount || 0;
+    return d ? Math.round(base * (1 - d / 100)) : base;
+}
+
 function getPaymentTotal() {
-    let total = currentPayment.amount;
+    let total = getDiscountedBase();
     if (orderBumpCheck && orderBumpCheck.checked) total += ORDER_BUMP_AMOUNT;
     return total;
 }
 
+function refreshPrice() {
+    const d = currentPayment.discountPercent || 0;
+    const base = currentPayment.amount || 0;
+    if (payModalAmount) {
+        if (d) {
+            payModalAmount.innerHTML = '<span class="pay-old">' + formatNaira(base) + '</span> ' +
+                formatNaira(getDiscountedBase()) + ' <span class="pay-off">−' + d + '%</span>';
+        } else {
+            payModalAmount.textContent = formatNaira(base);
+        }
+    }
+    updateTotal();
+}
+
 function updateTotal() {
     if (!payModalTotal) return;
-    if (orderBumpCheck && orderBumpCheck.checked) {
+    const show = (currentPayment.discountPercent) || (orderBumpCheck && orderBumpCheck.checked);
+    if (show) {
         payModalTotal.textContent = 'Total: ' + formatNaira(getPaymentTotal());
         payModalTotal.classList.add('show');
     } else {
         payModalTotal.classList.remove('show');
     }
+}
+
+function resetPromoUI() {
+    currentPayment.discountPercent = 0;
+    currentPayment.promo = null;
+    if (payPromo) payPromo.value = '';
+    if (payPromoMsg) { payPromoMsg.textContent = ''; payPromoMsg.className = 'pay-promo-msg'; }
+}
+
+if (payPromoApply) {
+    payPromoApply.addEventListener('click', () => {
+        const code = (payPromo.value || '').trim().toUpperCase();
+        const c = getValidCoupon(code, currentPayment.product);
+        if (!c || c.error) {
+            currentPayment.discountPercent = 0;
+            currentPayment.promo = null;
+            if (payPromoMsg) { payPromoMsg.textContent = (c && c.error) || 'Invalid code'; payPromoMsg.className = 'pay-promo-msg err'; }
+        } else {
+            currentPayment.discountPercent = c.percent;
+            currentPayment.promo = code;
+            if (payPromoMsg) { payPromoMsg.textContent = '✓ ' + c.percent + '% off applied (' + c.label + ')'; payPromoMsg.className = 'pay-promo-msg ok'; }
+        }
+        refreshPrice();
+        trackEvent('promo_applied', { product: currentPayment.product, code: code, valid: !!(c && !c.error) });
+    });
 }
 
 if (orderBumpCheck) {
@@ -591,9 +656,9 @@ document.querySelectorAll('.pay-btn').forEach(btn => {
             name: btn.dataset.name
         };
         if (payModalProduct) payModalProduct.textContent = currentPayment.name;
-        if (payModalAmount) payModalAmount.textContent = formatNaira(currentPayment.amount);
         if (orderBumpCheck) orderBumpCheck.checked = false;
-        updateTotal();
+        resetPromoUI();
+        refreshPrice();
         if (payModal) payModal.classList.add('show');
         trackEvent('checkout_initiated', { product: currentPayment.product, amount: currentPayment.amount });
     });
@@ -647,6 +712,7 @@ if (payModalForm) {
                     product: currentPayment.product,
                     product_name: productLabel,
                     ea_bundle: includesEA ? 'yes' : 'no',
+                    promo: currentPayment.promo || '',
                     source: 'website'
                 },
                 callback: function(response) {
