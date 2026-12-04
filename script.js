@@ -474,13 +474,15 @@ const ORDER_BUMP_AMOUNT = 1500000; // ₦15,000 in kobo
 // Discount is applied to the course base (not the EA add-on) and passed to
 // the server via Flutterwave meta.promo for tracking. Expiry auto-kills the code.
 const COUPONS = {
-    BAHD30: { percent: 30, expires: '2026-12-31T23:59:59+01:00', label: 'BAHD KOMPANY · RAVE SZN' }
+    // 3-day party window (WAT). >>> SET THESE TO THE PARTY DATE + 3 DAYS <<<
+    BAHD30: { percent: 30, starts: '2026-12-05T00:00:00+01:00', expires: '2026-12-07T23:59:59+01:00', label: 'BAHD KOMPANY · RAVE SZN' }
 };
 const COUPON_COURSES = ['forex-101', 'advanced-price-action', 'smart-money-concepts', 'trading-psychology'];
 function getValidCoupon(code, productId) {
     if (!code) return null;
     const c = COUPONS[String(code).trim().toUpperCase()];
     if (!c) return { error: 'Invalid code' };
+    if (c.starts && new Date() < new Date(c.starts)) return { error: 'This code is not active yet' };
     if (c.expires && new Date() > new Date(c.expires)) return { error: 'This code has expired' };
     if (COUPON_COURSES.indexOf(productId) === -1) return { error: 'Valid on courses only' };
     return c;
