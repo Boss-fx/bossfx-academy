@@ -102,7 +102,8 @@
 </div>
 
 <script src="/tracking.js"></script>
-<script src="/bfx-convert.js"></script>
+<!-- bfx-convert.js intentionally NOT loaded here: its exit-intent popup captures
+     email-only leads that bypass this page's name+phone registration form. -->
 <script>
 (function(){
   var form=document.getElementById('bahdForm'), err=document.getElementById('bErr'),
